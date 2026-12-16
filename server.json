@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fatepulse/fatepulse-bazi-mcp",
+  "title": "FatePulse BaZi MCP",
+  "description": "FatePulse BaZi MCP: offline Four Pillars charting plus online professional BaZi analysis.",
+  "websiteUrl": "https://fatepulse.vip/open-source/",
+  "repository": {
+    "url": "https://github.com/FatePulse/fatepulse-bazi-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@fatepulse/bazi-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

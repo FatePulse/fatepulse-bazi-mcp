@@ -1,6 +1,7 @@
 {
   "name": "@fatepulse/bazi-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.fatepulse/fatepulse-bazi-mcp",
   "description": "FatePulse BaZi MCP: offline basic Four Pillars charting plus online professional BaZi analysis.",
   "type": "module",
   "license": "MIT",
