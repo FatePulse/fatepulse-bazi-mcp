@@ -1,0 +1,63 @@
+{
+  "name": "@fatepulse/bazi-mcp",
+  "version": "0.1.0",
+  "description": "FatePulse BaZi MCP: offline basic Four Pillars charting plus online professional BaZi analysis.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://fatepulse.vip",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fatepulse/fatepulse-bazi-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "bazi",
+    "八字",
+    "四柱",
+    "排盤",
+    "true-solar-time",
+    "fatepulse"
+  ],
+  "bin": {
+    "fatepulse-bazi-mcp": "dist/stdio.js"
+  },
+  "main": "./dist/register.js",
+  "types": "./dist/register.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/register.d.ts",
+      "default": "./dist/register.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "skills",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/stdio.js",
+    "test": "node --test tests/bazi.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@fatepulse/bazi-engine": "0.1.0",
+    "@fatepulse/true-solar-time": "0.1.0",
+    "@modelcontextprotocol/sdk": "^1.25.1",
+    "lunar-javascript": "1.7.7",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "typescript": "^5.8.3"
+  }
+}
