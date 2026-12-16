@@ -7,7 +7,7 @@
 BaZi (Four Pillars) MCP server for Claude, Cursor, Codex and other MCP clients.
 
 - Offline basic charting: Four Pillars, hidden stems, Ten Gods, Na Yin, void branches, twelve stages, branch relations and True Solar Time via `@fatepulse/bazi-engine`
-- Cloud pro layer: Shen Sha, strength, favorable elements, climate adjustment, patterns, luck cycles and compatibility via FatePulse API
+- Cloud layer: anonymous calls return a free preview; set `FATEPULSE_API_KEY` to unlock full Shen Sha, strength, favorable elements, climate adjustment, patterns, luck cycles and compatibility data via the FatePulse API
 
 ## Install
 
@@ -69,12 +69,12 @@ Follow-up questions about Shen Sha, strength or patterns invoke the cloud tools.
 | `get_fatepulse_policy` | Capability boundaries, day boundary and True Solar Time policy |
 | `get_fatepulse_resources` | Official page links |
 
-### Cloud (network required)
+### Cloud (network required; free preview by default)
 
 | Tool | Description |
 | --- | --- |
-| `calculate_bazi_pro` | Shen Sha, strength, favorable elements, climate adjustment, patterns, luck cycles |
-| `read_bazi_relationship` | Two-person BaZi compatibility and relationship analysis |
+| `calculate_bazi_pro` | Free preview: basic chart data; with `FATEPULSE_API_KEY`: full Shen Sha, strength, favorable elements, climate adjustment, patterns and luck cycles |
+| `read_bazi_relationship` | Free preview: both charts; with `FATEPULSE_API_KEY`: full two-person compatibility analysis |
 
 ## Environment
 
@@ -83,7 +83,7 @@ export FATEPULSE_API_BASE="https://fatepulse.vip/api"
 export FATEPULSE_API_KEY="optional-token"
 ```
 
-Cloud tools send JSON over HTTP; failures return structured errors with the official site URL.
+Without `FATEPULSE_API_KEY`, cloud tools return a free preview (`preview: true`, plus a `locked` field list and upgrade URL). Set the key to unlock full structured data. Full AI interpretations and reports are available at [fatepulse.vip](https://fatepulse.vip?utm_source=github&utm_medium=referral&utm_campaign=bazi_mcp_readme). Cloud tools send JSON over HTTP; failures return structured errors with the official site URL.
 
 ## Agent Skills
 
@@ -122,7 +122,7 @@ API contract: [`docs/API-CONTRACT.md`](docs/API-CONTRACT.md)
 **讓 Claude、Cursor、Codex 直接排八字。**
 
 - 離線基礎排盤：四柱、藏干、十神、納音、空亡、十二長生、真太陽時（由 `@fatepulse/bazi-engine` 提供）
-- 雲端專業工具：神煞、旺衰、喜用神、調候、格局、大運與合盤
+- 雲端工具：匿名調用返回免費預覽；配置 `FATEPULSE_API_KEY` 解鎖完整神煞、旺衰、喜用神、調候、格局、大運與合盤數據
 
 ```bash
 npx -y @fatepulse/bazi-mcp
@@ -140,6 +140,8 @@ claude mcp add --transport stdio fatepulse-bazi -- npx -y @fatepulse/bazi-mcp
 export FATEPULSE_API_BASE="https://fatepulse.vip/api"
 export FATEPULSE_API_KEY="optional-token"
 ```
+
+未配置 `FATEPULSE_API_KEY` 時，雲端工具返回免費預覽（含 `preview: true`、`locked` 鎖定字段與升級鏈接）；配置後解鎖完整結構化數據。完整 AI 解讀與報告請前往 [fatepulse.vip](https://fatepulse.vip?utm_source=github&utm_medium=referral&utm_campaign=bazi_mcp_readme)。
 
 ## License
 
